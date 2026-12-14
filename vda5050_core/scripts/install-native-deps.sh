@@ -172,6 +172,7 @@ install_macos() {
     # find_package(OpenSSL) needs OPENSSL_ROOT_DIR; pyproject.toml sets it for
     # this platform in [[tool.cibuildwheel.overrides]].
     INSTALL_PREFIX="${CMAKE_INSTALL_PREFIX:-/usr/local}"
+    export OPENSSL_ROOT_DIR="/usr/local/opt/openssl@3"
     openssl_prefix="$INSTALL_PREFIX/opt/openssl@3"
   else
     brew install cmake openssl@3
